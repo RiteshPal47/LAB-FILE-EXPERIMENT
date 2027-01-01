@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indigo Lane</title>
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{font-family:system-ui,sans-serif;background:#f3f5f9;color:#172043;line-height:1.5;counter-reset:items total}
+  header{position:sticky;top:0;display:flex;justify-content:space-between;padding:1rem 5%;background:#fff}
+  header a{color:inherit;margin-left:1rem;text-decoration:none}
+  .logo{font:700 1.4rem Georgia,serif}
+  .hero{background:#2b3fb8;color:#fff;padding:4rem 5%}
+  h1,h2{font-family:Georgia,serif}
+  h1{font-size:clamp(2rem,6vw,4rem);line-height:1.1}
+  main{padding:2.5rem 5%}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.25rem;margin-top:1.25rem}
+  .item{background:#fff;padding:1rem}
+  .pic{font-size:5rem;text-align:center;padding:2rem 0;background:#dfe5ff}
+  .item label{display:block;margin-top:.6rem;padding:.5rem;border:2px solid #2b3fb8;cursor:pointer;text-align:center}
+  .item label:has(input:checked){background:#2b3fb8;color:#fff}
+
+  .p1:checked{counter-increment:items 1 total 499}
+  .p2:checked{counter-increment:items 1 total 1299}
+  .p3:checked{counter-increment:items 1 total 1499}
+  .p4:checked{counter-increment:items 1 total 2499}
+
+  #cart{background:#fff;padding:1.25rem;margin-top:2.5rem}
+  #count::after{content:counter(items)}
+  #total::after{content:counter(total)}
+  footer{padding:2rem;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">Indigo Lane</span>
+  <nav><a href="#shop">Shop</a><a href="#cart">Cart</a></nav>
+</header>
+
+<section class="hero">
+  <h1>Everyday clothes, made to last</h1>
+  <p>Free delivery over ₹999.</p>
+</section>
+
+<main>
+  <h2 id="shop">New arrivals</h2>
+  <div class="grid">
+    <article class="item">
+      <div class="pic">👕</div>
+      <h3>Cotton T-shirt</h3><p>₹499</p>
+      <label><input type="checkbox" class="p1"> Add to cart</label>
+    </article>
+    <article class="item">
+      <div class="pic">👖</div>
+      <h3>Slim jeans</h3><p>₹1299</p>
+      <label><input type="checkbox" class="p2"> Add to cart</label>
+    </article>
+    <article class="item">
+      <div class="pic">👗</div>
+      <h3>Summer dress</h3><p>₹1499</p>
+      <label><input type="checkbox" class="p3"> Add to cart</label>
+    </article>
+    <article class="item">
+      <div class="pic">🧥</div>
+      <h3>Winter jacket</h3><p>₹2499</p>
+      <label><input type="checkbox" class="p4"> Add to cart</label>
+    </article>
+  </div>
+
+  <section id="cart">
+    <h2>Your cart</h2>
+    <p>Items: <span id="count"></span></p>
+    <p><strong>Total: ₹<span id="total"></span></strong></p>
+  </section>
+</main>
+
+<footer>© 2026 Indigo Lane</footer>
+</body>
+</html>
